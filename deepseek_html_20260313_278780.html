@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🌸 1 month - 15 letters for you 🌸</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* 90s KAWAII - PHONE OPTIMIZED */
+    body {
+      background: #fff0f7;
+      background-image: 
+        radial-gradient(circle at 10% 20%, #ffc1e0 2%, transparent 3%),
+        radial-gradient(circle at 90% 60%, #c2e0ff 2.5%, transparent 3.5%),
+        radial-gradient(circle at 20% 80%, #ffffb0 3%, transparent 4%),
+        radial-gradient(circle at 80% 30%, #ffb5c0 2%, transparent 3%);
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* FLOATING STICKERS */
+    .floating-stickers {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .sticker {
+      position: absolute;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      animation: float-around 8s infinite ease-in-out;
+      opacity: 0.4;
+    }
+
+    @keyframes float-around {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(10px, -15px) rotate(5deg); }
+      75% { transform: translate(-10px, 10px) rotate(-5deg); }
+    }
+
+    /* HELLO KITTY DOOR */
+    .hello-kitty-door {
+      position: fixed;
+      width: 100%;
+      height: 100vh;
+      background: #ffb7c5;
+      background-image: repeating-linear-gradient(45deg, #ff99bb 0px, #ff99bb 8px, #ffc0cb 8px, #ffc0cb 16px);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: 0.6s ease;
+      border: 15px solid white;
+      box-shadow: inset 0 0 0 6px #ff69b4;
+      padding: 20px;
+    }
+
+    .hello-kitty-door.slide-up {
+      transform: translateY(-100%);
+    }
+
+    .kitty-face {
+      width: min(250px, 60vw);
+      height: min(250px, 60vw);
+      background: white;
+      border-radius: 50%;
+      position: relative;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 0 #ff3388, 0 20px 25px rgba(255, 20, 147, 0.5);
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .kitty-face::before, .kitty-face::after {
+      content: '';
+      position: absolute;
+      width: min(40px, 10vw);
+      height: min(40px, 10vw);
+      background: black;
+      border-radius: 50%;
+      top: min(70px, 18vw);
+    }
+
+    .kitty-face::before { left: min(55px, 14vw); }
+    .kitty-face::after { right: min(55px, 14vw); }
+
+    .kitty-whisker {
+      position: absolute;
+      width: min(60px, 15vw);
+      height: 2px;
+      background: #ff99cc;
+      top: min(110px, 28vw);
+    }
+
+    .kitty-whisker.left1 { left: 10px; transform: rotate(-20deg); }
+    .kitty-whisker.left2 { left: 10px; top: min(125px, 32vw); transform: rotate(20deg); }
+    .kitty-whisker.right1 { right: 10px; transform: rotate(20deg); }
+    .kitty-whisker.right2 { right: 10px; top: min(125px, 32vw); transform: rotate(-20deg); }
+
+    .kitty-bow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(70px, 18vw);
+      height: min(40px, 10vw);
+      background: #ff44aa;
+      border-radius: 50% 50% 15px 15px;
+    }
+
+    .door-text {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      color: white;
+      text-shadow: 3px 3px 0 #ff1493;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .open-button {
+      background: #ffa0d0;
+      border: 6px dotted white;
+      font-size: clamp(2rem, 7vw, 3rem);
+      padding: 20px 40px;
+      border-radius: 80px;
+      color: white;
+      font-weight: bold;
+      text-shadow: 3px 3px 0 #ff1493;
+      cursor: pointer;
+      box-shadow: 0 15px 0 #c71585, 0 15px 25px hotpink;
+      font-family: 'Comic Sans MS';
+      transition: 0.1s;
+      width: 80%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .open-button:active {
+      transform: translateY(15px);
+      box-shadow: 0 0px 0 #c71585, 0 15px 25px hotpink;
+    }
+
+    /* MAIN CONTENT */
+    .cute-world {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 20px 15px;
+      position: relative;
+      z-index: 10;
+      display: none;
+    }
+
+    .cute-world.show {
+      display: block;
+    }
+
+    /* HEADER */
+    .header-banner {
+      background: white;
+      border-radius: 100px 100px 50px 50px;
+      padding: 40px 20px;
+      text-align: center;
+      margin: 20px 0;
+      border: 10px solid #ffa5d0;
+      box-shadow: 0 15px 0 #ff69b4, 0 25px 30px #ffb6c180;
+      position: relative;
+    }
+
+    .header-banner h1 {
+      font-size: clamp(3rem, 15vw, 5rem);
+      color: #ff2696;
+      text-shadow: 4px 4px 0 #ffbfd7;
+      letter-spacing: 3px;
+      line-height: 1.2;
+    }
+
+    .header-banner p {
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      background: #ffe0f0;
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 60px;
+      border: 4px dashed #ff7ab3;
+      margin-top: 20px;
+    }
+
+    .bear-ears {
+      position: absolute;
+      width: min(60px, 15vw);
+      height: min(60px, 15vw);
+      background: #ffa5d0;
+      border-radius: 50% 50% 0 0;
+      top: -20px;
+    }
+
+    .bear-ears.left { left: 20px; transform: rotate(-10deg); }
+    .bear-ears.right { right: 20px; transform: rotate(10deg); }
+
+    /* PHOTO SCRAPBOOK */
+    .scrapbook {
+      columns: 2;
+      column-gap: 15px;
+      margin: 40px 0;
+    }
+
+    @media (min-width: 600px) {
+      .scrapbook {
+        columns: 3;
+      }
+    }
+
+    .scrapbook-item {
+      break-inside: avoid;
+      margin-bottom: 15px;
+    }
+
+    .photo-card {
+      background: white;
+      padding: 15px 15px 30px 15px;
+      border-radius: 40px 40px 20px 20px;
+      border: 5px solid #ffa7d3;
+      box-shadow: 8px 8px 0 #ff7bb0, 0 15px 20px #ffbcd9;
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 30px;
+      border: 4px solid #ffc0e0;
+    }
+
+    .photo-sticker {
+      position: absolute;
+      bottom: -8px;
+      right: -8px;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      transform: rotate(10deg);
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      color: #ff1493;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+
+    /* DIARY LETTERS - EXTRA THICC */
+    .diary-section {
+      background: #ffe4f0;
+      border: 20px solid #ffb0d0;
+      border-radius: 60px;
+      padding: 40px 20px;
+      margin: 50px 0;
+      box-shadow: inset 0 0 0 10px white, 0 25px 0 #ff80b0;
+    }
+
+    .diary-section::before {
+      content: '💌 💌 💌';
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(2rem, 6vw, 3rem);
+      background: white;
+      padding: 8px 30px;
+      border-radius: 60px;
+      border: 4px solid #ff80b0;
+      white-space: nowrap;
+    }
+
+    .cute-letter {
+      background: #fff9f0;
+      padding: 35px 25px;
+      margin: 35px 0;
+      border-radius: 60px 60px 60px 15px;
+      border: 6px dotted #ff9bcb;
+      box-shadow: 12px 12px 0 #ffb3d9;
+      font-size: clamp(1.5rem, 4.2vw, 1.9rem);
+      line-height: 1.7;
+      color: #a02c6e;
+      position: relative;
+    }
+
+    .cute-letter:nth-child(even) {
+      border-radius: 15px 60px 15px 60px;
+    }
+
+    .letter-icon {
+      position: absolute;
+      top: -15px;
+      left: -10px;
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      transform: rotate(-10deg);
+    }
+
+    .letter-text {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    .letter-stickers {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      justify-content: flex-end;
+      font-size: clamp(2rem, 5.5vw, 2.5rem);
+    }
+
+    /* GAMES */
+    .game-paradise {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 40px 0;
+    }
+
+    @media (min-width: 500px) {
+      .game-paradise {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cute-machine {
+      background: #ffc1dc;
+      border: 8px solid white;
+      border-radius: 50px 50px 20px 20px;
+      padding: 20px 12px;
+      box-shadow: 0 15px 0 #ff69b4, 0 15px 20px #ffa9d0;
+      text-align: center;
+    }
+
+    .cute-machine h2 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: #ff3388;
+      margin-bottom: 10px;
+    }
+
+    .machine-screen {
+      background: #a0d0ff;
+      border: 6px solid #ff93c0;
+      border-radius: 30px;
+      padding: 20px 8px;
+      margin: 10px 0;
+      font-size: clamp(1.6rem, 4.5vw, 2rem);
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 -6px 0 #6a8bbf;
+      word-break: break-word;
+    }
+
+    .cute-button {
+      background: #fba0d0;
+      border: 4px solid white;
+      color: white;
+      font-size: clamp(1.3rem, 3.8vw, 1.8rem);
+      padding: 12px 8px;
+      border-radius: 50px;
+      margin: 5px 0;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 8px 0 #b34180, 0 5px 10px hotpink;
+      transition: 0.05s;
+      font-family: 'Comic Sans MS';
+      width: 100%;
+    }
+
+    .cute-button:active {
+      transform: translateY(8px);
+      box-shadow: 0 0px 0 #b34180, 0 5px 10px hotpink;
+    }
+
+    .cute-button.small {
+      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+      padding: 10px 5px;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 40px;
+      border: 4px solid #ff99cc;
+      margin: 8px 0;
+      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+    }
+
+    /* BRACELETS */
+    .bracelets {
+      background: #ffdaee;
+      border: 18px solid #ffb0d0;
+      border-radius: 80px 80px 30px 30px;
+      padding: 30px 15px;
+      margin: 50px 0;
+      text-align: center;
+    }
+
+    .bracelets h2 {
+      font-size: clamp(2rem, 7vw, 3rem);
+      color: #ff1493;
+      margin-bottom: 25px;
+    }
+
+    .bead {
+      display: inline-block;
+      width: min(45px, 10vw);
+      height: min(45px, 10vw);
+      background: #ff92c2;
+      border-radius: 50%;
+      margin: 3px;
+      border: 4px dotted white;
+      box-shadow: 0 4px 0 #b3006b;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: min(45px, 10vw);
+      text-align: center;
+    }
+
+    /* FOOTER */
+    .footer-candy {
+      background: #ffc0e8;
+      border-radius: 100px 100px 0 0;
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 15px solid #ff93d1;
+      margin-top: 50px;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      color: #c71585;
+    }
+
+    .footer-candy span {
+      display: inline-block;
+      animation: wiggle 1s infinite;
+    }
+
+    @keyframes wiggle {
+      0%,100% { transform: rotate(0deg); }
+      25% { transform: rotate(8deg); }
+      75% { transform: rotate(-8deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING STICKERS -->
+<div class="floating-stickers">
+  <div class="sticker" style="top:5%; left:3%;">🌸</div>
+  <div class="sticker" style="top:15%; right:2%;">🍒</div>
+  <div class="sticker" style="bottom:10%; left:5%;">🐱</div>
+  <div class="sticker" style="bottom:20%; right:3%;">🎀</div>
+  <div class="sticker" style="top:25%; left:15%;">💕</div>
+  <div class="sticker" style="top:60%; right:8%;">✨</div>
+</div>
+
+<!-- HELLO KITTY DOOR -->
+<div class="hello-kitty-door" id="kittyDoor">
+  <div class="kitty-face">
+    <div class="kitty-whisker left1"></div>
+    <div class="kitty-whisker left2"></div>
+    <div class="kitty-whisker right1"></div>
+    <div class="kitty-whisker right2"></div>
+    <div class="kitty-bow"></div>
+  </div>
+  <div class="door-text">1 month my love!</div>
+  <button class="open-button" onclick="openCuteWorld()">open 💗</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="cute-world" id="cuteWorld">
+  
+  <!-- HEADER -->
+  <div class="header-banner">
+    <div class="bear-ears left"></div>
+    <div class="bear-ears right"></div>
+    <h1>🎀 1 MONTH 🎀</h1>
+    <p>my princess</p>
+    <div style="font-size: clamp(1.8rem, 5vw, 2.5rem); margin-top: 20px;">13.02 → 13.03</div>
+  </div>
+
+  <!-- PHOTO SCRAPBOOK -->
+  <div class="scrapbook">
+    <!-- PHOTO 1 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/50dmqRq0/Whats-App-Image-2026-02-319-at-10-30-57-PM.jpg" loading="lazy">
+        <div class="photo-sticker">🍒</div>
+        <div class="photo-caption">cute!!</div>
+      </div>
+    </div>
+    <!-- PHOTO 2 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/MKKmDRRq/Whats-App-Image-2026-03-13-at-8-37-55-PM.jpg" loading="lazy">
+        <div class="photo-sticker">🌸</div>
+        <div class="photo-caption">my baby</div>
+      </div>
+    </div>
+    <!-- PHOTO 3 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/Wp77gSDD/Whats-App-Image-2026-03-13-at-8-37-55-PM-1.jpg" loading="lazy">
+        <div class="photo-sticker">🐱</div>
+        <div class="photo-caption">kitty</div>
+      </div>
+    </div>
+    <!-- PHOTO 4 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/J445qJJG/Whats-App-Image-2026-03-13-at-8-37-56-PM.jpg" loading="lazy">
+        <div class="photo-sticker">🎀</div>
+        <div class="photo-caption">pretty</div>
+      </div>
+    </div>
+    <!-- PHOTO 5 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/BQQBgDDn/Whats-App-Image-2026-03-13-at-8-37-56-PM-1.jpg" loading="lazy">
+        <div class="photo-sticker">🍭</div>
+        <div class="photo-caption">sweet</div>
+      </div>
+    </div>
+    <!-- PHOTO 6 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/3rZZm9yk/Whats-App-Image-2026-03-13-at-8-37-56-PM-2.jpg" loading="lazy">
+        <div class="photo-sticker">💕</div>
+        <div class="photo-caption">love</div>
+      </div>
+    </div>
+    <!-- PHOTO 7 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/FssVZccz/Whats-App-Image-2026-03-13-at-8-37-56-PM-3.jpg" loading="lazy">
+        <div class="photo-sticker">🐰</div>
+        <div class="photo-caption">bunny</div>
+      </div>
+    </div>
+    <!-- PHOTO 8 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/SNNfr88G/Whats-App-Image-2026-03-13-at-8-37-57-PM.jpg" loading="lazy">
+        <div class="photo-sticker">✨</div>
+        <div class="photo-caption">magic</div>
+      </div>
+    </div>
+    <!-- PHOTO 9 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/MKKmDRRf/Whats-App-Image-2026-03-13-at-8-37-57-PM-1.jpg" loading="lazy">
+        <div class="photo-sticker">🍬</div>
+        <div class="photo-caption">candy</div>
+      </div>
+    </div>
+    <!-- PHOTO 10 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/RVVLRffc/Whats-App-Image-2026-03-13-at-8-37-57-PM-2.jpg" loading="lazy">
+        <div class="photo-sticker">💗</div>
+        <div class="photo-caption">heart</div>
+      </div>
+    </div>
+    <!-- PHOTO 11 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/VLLWRMMR/Whats-App-Image-2026-03-13-at-8-37-58-PM.jpg" loading="lazy">
+        <div class="photo-sticker">🎂</div>
+        <div class="photo-caption">sweetest</div>
+      </div>
+    </div>
+    <!-- PHOTO 12 -->
+    <div class="scrapbook-item">
+      <div class="photo-card">
+        <img src="https://i.postimg.cc/TYYJ9mmq/Whats-App-Image-2026-03-13-at-8-37-58-PM-1.jpg" loading="lazy">
+        <div class="photo-sticker">👑</div>
+        <div class="photo-caption">queen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIARY LETTERS - 15 FULL LENGTH LETTERS -->
+  <div class="diary-section">
+    
+    <!-- LETTER 1 -->
+    <div class="cute-letter">
+      <div class="letter-icon">💌</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">my love,</span><br><br>
+        one month. thirty days. seven hundred and twenty hours of falling more in love with you every single second. i still remember the first time we really talked. not just small talk, but REAL talk. the kind where you forget anyone else exists. the kind where you stay up way too late because you don't want it to end. that's when i knew. i knew you were different. i knew you were special. i knew you were going to be important to me. and here we are, one month later, and you're the most important person in my life. you're the first person i think about when i wake up and the last person i think about before i fall asleep. you're in my dreams and in my waking thoughts. you're everywhere in the best way possible.
+      </div>
+      <div class="letter-stickers">🌸 💕 🐱</div>
+    </div>
+
+    <!-- LETTER 2 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🍒</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">the little things,</span><br><br>
+        i love the little things about you. i love the way you laugh at your own jokes before you even finish telling them. i love how you get shy when i compliment you even though you know it's true. i love the way your eyes light up when you talk about something you're passionate about. i love the face you make when you're confused. i love how you say my name. i love the random voice notes you send me that i listen to over and over. i love the way you text me good morning and good night without fail. i love that you remember the small things i tell you. i love that you care. i love that you're YOU. every single part of you.
+      </div>
+      <div class="letter-stickers">🎀 💗 🍬</div>
+    </div>
+
+    <!-- LETTER 3 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🐱</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">remember when,</span><br><br>
+        remember that night we stayed up until 4am just talking about everything and nothing? about our childhoods, our dreams, our fears, our favorite foods, our worst dates, our best memories? i think about that night a lot. it felt like we'd known each other for years instead of days. or remember when you sent me that voice message singing and i made it my favorite thing to listen to? or when we had that silly argument about which pizza topping is best and we ended up laughing so hard we couldn't breathe? these little moments are what i live for. they're what make us US.
+      </div>
+      <div class="letter-stickers">✨ 🌙 💫</div>
+    </div>
+
+    <!-- LETTER 4 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🍭</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">the honest truth,</span><br><br>
+        i wasn't looking for anyone when i found you. i was fine on my own. or at least i thought i was. then you came along and showed me what i was missing. you showed me what it feels like to genuinely look forward to waking up. you showed me what it feels like to have someone who actually cares about how your day went. you showed me what it feels like to be truly seen and understood. i wasn't looking for love, but love found me anyway. and it found me in you. the most beautiful, kind, funny, amazing person i've ever met. how did i get so lucky?
+      </div>
+      <div class="letter-stickers">💘 💖 💝</div>
+    </div>
+
+    <!-- LETTER 5 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🎀</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">thinking about the future,</span><br><br>
+        i think about our future a lot. not in a scary way, but in an exciting way. all the things we'll do together. all the places we'll go. all the sunsets we'll watch. all the sunrises we'll stay up to see. all the birthdays we'll celebrate. all the anniversaries we'll mark on the calendar. all the inside jokes we'll create. all the memories we'll make. i want to be there for all of it. your good days and your bad days. your successes and your struggles. your boring tuesdays and your exciting fridays. every single moment. because life with you is better than life without you.
+      </div>
+      <div class="letter-stickers">🌟 🌈 ☁️</div>
+    </div>
+
+    <!-- LETTER 6 -->
+    <div class="cute-letter">
+      <div class="letter-icon">💕</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">what you mean to me,</span><br><br>
+        you're not just my girlfriend. you're my best friend. you're the person i tell everything to. the good, the bad, the embarrassing, the weird. you're the person who makes me feel safe. you're the person who makes me feel understood. you're the person who makes me feel like i matter. before you, i didn't really believe in soulmates. it seemed like something made up for movies. but then i met you and suddenly i understood. a soulmate isn't someone perfect. a soulmate is someone who fits you perfectly. someone who gets you. someone who loves you not despite your flaws but including them. that's you for me.
+      </div>
+      <div class="letter-stickers">💞 💓 💗</div>
+    </div>
+
+    <!-- LETTER 7 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🌸</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">the first week,</span><br><br>
+        i think about our first week together a lot. how nervous i was. how excited i was. how every message from you made my heart race. how i'd check my phone constantly hoping to see your name. how we couldn't stop talking because there was so much to discover about each other. that first week felt magical. like discovering a new favorite song and playing it on repeat. and the crazy thing is? it still feels like that. i still get excited when i see your name on my phone. my heart still races when we talk. i still want to know everything about you. that hasn't changed and it never will.
+      </div>
+      <div class="letter-stickers">🍬 💫 🎀</div>
+    </div>
+
+    <!-- LETTER 8 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🍬</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">when i'm with you,</span><br><br>
+        when i'm with you, everything feels better. the sun shines brighter. the music sounds sweeter. the food tastes better. the air feels fresher. i know that sounds cheesy but it's true. you have this effect on me. you make everything good even better and everything bad more bearable. when i'm having a rough day, just talking to you makes it better. when something good happens, you're the first person i want to tell. you've become such an important part of my life in just one month and i can't imagine going back to how it was before you.
+      </div>
+      <div class="letter-stickers">💕 🐱 💗</div>
+    </div>
+
+    <!-- LETTER 9 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🐰</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">things i've learned,</span><br><br>
+        in one month, i've learned so much about you. i've learned your favorite foods and what you absolutely hate. i've learned what makes you laugh and what makes you cry. i've learned your hopes and your fears. i've learned your strengths and your insecurities. i've learned the best ways to cheer you up. i've learned what topics make your eyes light up. i've learned so much, but the best thing i've learned is that i want to keep learning. i want to spend years discovering more about you. because you're the most interesting person i've ever met and i'll never get tired of learning more.
+      </div>
+      <div class="letter-stickers">✨ 🎀 🌸</div>
+    </div>
+
+    <!-- LETTER 10 -->
+    <div class="cute-letter">
+      <div class="letter-icon">💗</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">the hard days,</span><br><br>
+        we've had some hard moments this month. small arguments. misunderstandings. days when communication wasn't perfect. but you know what? those moments made me love you more. because we worked through them. we talked. we understood. we forgave. that's real love. not the perfect fairy tale where nothing goes wrong. but the real kind where things go wrong and you fix them together. where you choose each other even when it's not easy. i'm proud of us for that. and i know we'll face harder things in the future, but i also know we'll face them together. and together, we can handle anything.
+      </div>
+      <div class="letter-stickers">💪 💕 💪</div>
+    </div>
+
+    <!-- LETTER 11 -->
+    <div class="cute-letter">
+      <div class="letter-icon">✨</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">the way you love,</span><br><br>
+        the way you love is beautiful. you love with your whole heart. you love without holding back. you love without conditions. you give so much of yourself to the people you care about. and i'm so lucky to be one of those people. you make me feel cherished. you make me feel valued. you make me feel like i'm enough exactly as i am. that's a gift. and i hope i make you feel the same way. because you deserve to feel loved. you deserve to feel appreciated. you deserve to feel like the most important person in someone's world. because that's what you are to me.
+      </div>
+      <div class="letter-stickers">💘 💖 💝</div>
+    </div>
+
+    <!-- LETTER 12 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🌙</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">late night thoughts,</span><br><br>
+        sometimes i can't sleep because i'm thinking about you. not in a sad way. in a happy way. i'm thinking about something funny you said. or something sweet you did. or just the way you looked in a photo. i replay our conversations in my head. i smile at my phone like an idiot. i catch myself giggling alone in my room. my friends probably think i've lost it. but the truth is, i've found it. i've found something special. i've found someone special. and if that makes me an idiot, then i'm the happiest idiot in the world.
+      </div>
+      <div class="letter-stickers">🌙 💫 ✨</div>
+    </div>
+
+    <!-- LETTER 13 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🌈</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">you make me better,</span><br><br>
+        you make me want to be a better person. a kinder person. a more patient person. a more understanding person. you inspire me to work harder, dream bigger, love deeper. before you, i was content with who i was. and that's not a bad thing. but now i want to grow. i want to improve. i want to be someone worthy of you. and you make that feel possible. you make me believe i can be better. not by demanding it, but by simply being you and showing me what love looks like. thank you for that.
+      </div>
+      <div class="letter-stickers">🌟 💪 🌟</div>
+    </div>
+
+    <!-- LETTER 14 -->
+    <div class="cute-letter">
+      <div class="letter-icon">🎂</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">a month of memories,</span><br><br>
+        one month of memories. thirty days of moments. some big, some small. all of them precious. i've saved every screenshot. every photo. every message. i have a folder on my phone just for you. sometimes when i'm missing you, i scroll through it and smile. i look at how far we've come in just 30 days. i look at how comfortable we've become with each other. i look at how much we've shared. and i feel so grateful. so incredibly grateful that you walked into my life and decided to stay.
+      </div>
+      <div class="letter-stickers">📸 💕 🖼️</div>
+    </div>
+
+    <!-- LETTER 15 -->
+    <div class="cute-letter">
+      <div class="letter-icon">👑</div>
+      <div class="letter-text">
+        <span style="font-size:clamp(2.2rem,7vw,3rem); color:#ff66b2;">my promise to you,</span><br><br>
+        i promise to always be honest with you. i promise to listen when you need to talk. i promise to be patient when things are hard. i promise to celebrate your successes like they're my own. i promise to hold your hand through the tough times. i promise to laugh with you every day. i promise to never stop trying. i promise to choose you, every single day, for the rest of my life. one month is just the beginning. we have so much more ahead of us. and i can't wait to spend it all with you. i love you. not just for this month. not just for this year. but forever.
+      </div>
+      <div class="letter-stickers">💍 💕 👑</div>
+    </div>
+  </div>
+
+  <!-- GAMES -->
+  <div class="game-paradise">
+    
+    <!-- GAME 1: LOVE METER -->
+    <div class="cute-machine">
+      <h2>💗 LOVE</h2>
+      <div class="machine-screen" id="kawaiiMeter">🌸</div>
+      <button class="cute-button" onclick="kawaiiLove()">check</button>
+    </div>
+
+    <!-- GAME 2: MAGIC BOW -->
+    <div class="cute-machine">
+      <h2>🎀 MAGIC</h2>
+      <div class="machine-screen" id="magicBow">ask</div>
+      <input type="text" id="bowQuestion" placeholder="question..." style="font-size:1.2rem; padding:8px;">
+      <button class="cute-button" onclick="magicBow()">ask</button>
+    </div>
+
+    <!-- GAME 3: STICKER -->
+    <div class="cute-machine">
+      <h2>🍒 STICKER</h2>
+      <div class="machine-screen" id="stickerPull">🎀</div>
+      <button class="cute-button" onclick="pullSticker()">pull</button>
+    </div>
+
+    <!-- GAME 4: COMPLIMENT -->
+    <div class="cute-machine">
+      <h2>✨ CUTE</h2>
+      <div class="machine-screen" id="cuteCompliment">💕</div>
+      <button class="cute-button" onclick="giveCompliment()">say it</button>
+    </div>
+
+    <!-- GAME 5: CLICKER -->
+    <div class="cute-machine">
+      <h2>🐰 CLICK</h2>
+      <div class="machine-screen" id="clickerHeart">0</div>
+      <button class="cute-button" onclick="heartClick()">❤️</button>
+      <button class="cute-button small" onclick="resetHeart()">reset</button>
+    </div>
+
+    <!-- GAME 6: FORTUNE -->
+    <div class="cute-machine">
+      <h2>🐱 FORTUNE</h2>
+      <div class="machine-screen" id="fortuneCat">🥠</div>
+      <button class="cute-button" onclick="fortuneCat()">wave</button>
+    </div>
+  </div>
+
+  <!-- FRIENDSHIP BRACELETS -->
+  <div class="bracelets">
+    <h2>👭 BEST FRIENDS + LOVERS</h2>
+    <div>
+      <span class="bead">🌸</span>
+      <span class="bead">💕</span>
+      <span class="bead">🐱</span>
+      <span class="bead">🎀</span>
+      <span class="bead">🍒</span>
+      <span class="bead">💗</span>
+      <span class="bead">✨</span>
+      <span class="bead">🍭</span>
+      <span class="bead">🐰</span>
+      <span class="bead">👑</span>
+    </div>
+    <p style="font-size:clamp(1.8rem,5vw,2.5rem); margin-top:25px;">one month, infinite love</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-candy">
+    <span>💗</span> i love you more every day <span>💗</span>
+    <div style="font-size: 3.5rem; margin-top: 25px;">🍬🍭🍫</div>
+    <div style="font-size: 2rem; margin-top: 20px;">13.02.2026 - 13.03.2026</div>
+  </div>
+</div>
+
+<script>
+// OPEN THE CUTE WORLD
+function openCuteWorld() {
+  document.getElementById('kittyDoor').classList.add('slide-up');
+  document.getElementById('cuteWorld').classList.add('show');
+}
+
+// GAME 1: LOVE METER
+function kawaiiLove() {
+  const love = Math.floor(Math.random() * 20) + 90;
+  if(love > 100) {
+    document.getElementById('kawaiiMeter').innerHTML = '∞% 💕';
+  } else {
+    document.getElementById('kawaiiMeter').innerHTML = love + '% 💗';
+  }
+}
+
+// GAME 2: MAGIC BOW
+function magicBow() {
+  const answers = ['yes 💕', 'no 🥺', 'ask again 🎀', 'ofc!! 💗', 'never 💔', 'maybe 🐱', 'definitely 💘', 'idk 🤔', 'ask later 🌸', '100% yes 💯'];
+  const q = document.getElementById('bowQuestion').value;
+  if(!q) {
+    document.getElementById('magicBow').innerHTML = '🎀 ask!';
+    return;
+  }
+  const random = Math.floor(Math.random() * answers.length);
+  document.getElementById('magicBow').innerHTML = '🎀 ' + answers[random];
+}
+
+// GAME 3: STICKER PULL
+function pullSticker() {
+  const stickers = ['🌸', '🍒', '🐱', '🎀', '💕', '💗', '✨', '🍭', '🐰', '🍬', '👑', '🌈', '🌙', '⭐', '💘'];
+  const random = Math.floor(Math.random() * stickers.length);
+  document.getElementById('stickerPull').innerHTML = stickers[random];
+}
+
+// GAME 4: COMPLIMENTS
+const compliments = [
+  'youre so pretty', 
+  'youre my sunshine', 
+  'i love you so much', 
+  'my cute girl',
+  'youre absolutely perfect',
+  'miss you always',
+  'so so sweet',
+  'my favorite person',
+  'you make me happy',
+  'youre beautiful inside and out',
+  'thinking of you',
+  'youre amazing'
+];
+function giveCompliment() {
+  const random = Math.floor(Math.random() * compliments.length);
+  document.getElementById('cuteCompliment').innerHTML = '✨ ' + compliments[random];
+}
+
+// GAME 5: CLICKER
+let heartCount = 0;
+function heartClick() {
+  heartCount++;
+  document.getElementById('clickerHeart').innerHTML = heartCount;
+}
+function resetHeart() {
+  heartCount = 0;
+  document.getElementById('clickerHeart').innerHTML = '0';
+}
+
+// GAME 6: FORTUNE CAT
+const fortunes = [
+  'good luck coming 🍀',
+  'love is growing 💕',
+  'kiss very soon 💋',
+  'happy days ahead 🌸',
+  'forever together 💗',
+  'cute surprise 🎀',
+  'dreams come true ✨',
+  'they love you 💘',
+  'something sweet today 🍬',
+  'happiness incoming 🌈'
+];
+function fortuneCat() {
+  const random = Math.floor(Math.random() * fortunes.length);
+  document.getElementById('fortuneCat').innerHTML = '🐱 ' + fortunes[random];
+}
+</script>
+</body>
+</html>
